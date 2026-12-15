@@ -11,7 +11,7 @@ export default async function handler(req, res) {
 }
 
 async function handlePost(req, res) {
-  if (!process.env.OPENAI_API_KEY) return json(res, 503, { error: "Dịch vụ tư vấn đang được cấu hình. Quý khách vui lòng thử lại sau." });
+  if (!process.env.OPENAI_API_KEY) return json(res, 503, { error: "Dịch vụ tư vấn đang được cấu hình. Anh/chị vui lòng thử lại sau." });
   const { conversationId, message } = req.body || {};
   if (typeof message !== "string" || !message.trim() || message.length > 1200) {
     return json(res, 400, { error: "Tin nhắn không hợp lệ." });
@@ -31,8 +31,8 @@ async function handlePost(req, res) {
       notified: false,
     };
   }
-  if (conversation.status === "closed") return json(res, 409, { error: "Cuộc trò chuyện đã kết thúc. Quý khách có thể mở cuộc trò chuyện mới." });
-  if (conversation.messages.length >= 40) return json(res, 429, { error: "Cuộc trò chuyện đã đạt giới hạn. Quý khách vui lòng gửi yêu cầu tư vấn để nhân viên hỗ trợ." });
+  if (conversation.status === "closed") return json(res, 409, { error: "Cuộc trò chuyện đã kết thúc. Anh/chị có thể mở cuộc trò chuyện mới." });
+  if (conversation.messages.length >= 40) return json(res, 429, { error: "Cuộc trò chuyện đã đạt giới hạn. Anh/chị vui lòng gửi yêu cầu tư vấn để nhân viên hỗ trợ." });
 
   conversation.messages.push({ role: "user", text: message.trim(), at: new Date().toISOString() });
   const prior = conversation.messages.slice(-16).map((item) => ({
