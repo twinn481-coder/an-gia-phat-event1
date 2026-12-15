@@ -1,5 +1,5 @@
 (() => {
-  const API = (window.AGP_CHAT_API || "https://an-gia-phat-ai-chat.vercel.app/api").replace(/\/$/, "");
+  const API = (window.AGP_CHAT_API || "https://angiaphatdanang.vercel.app/api").replace(/\/$/, "");
   const style = document.createElement("style");
   style.textContent = `
     .agp-chat-launch{position:fixed;z-index:80;right:22px;bottom:22px;border:0;border-radius:999px;background:#45111f;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px #2c0b1744;font:600 12px "Be Vietnam Pro",Arial,sans-serif;cursor:pointer}

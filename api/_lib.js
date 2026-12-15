@@ -4,6 +4,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 const ALLOWED_ORIGINS = new Set([
   "https://twinn481-coder.github.io",
   "https://an-gia-phat-ai-chat.vercel.app",
+  "https://angiaphatdanang.vercel.app",
   process.env.SITE_ORIGIN,
 ].filter(Boolean));
 
