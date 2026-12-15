@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5ede1">
+  <title>Quản lý tư vấn | AN GIA PHÁT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-top">
+    <a href="index.html" class="admin-brand"><span class="brand-logo" role="img" aria-label="Logo An Gia Phát"></span><span>HỘP THƯ TƯ VẤN</span></a>
+    <div class="admin-top-actions"><span id="connection-state">Chưa đăng nhập</span><button id="notify-button" class="admin-secondary" hidden>Bật thông báo</button><button id="logout-button" class="admin-secondary" hidden>Đăng xuất</button></div>
+  </header>
+  <main class="admin-shell">
+    <section id="login-view" class="admin-login">
+      <p class="eyebrow"><i></i> AN GIA PHÁT · QUẢN LÝ</p>
+      <h1>Khách hàng<br><em>đang cần tư vấn.</em></h1>
+      <p class="lead">Đăng nhập để xem hội thoại mới, thông tin khách và trả lời trực tiếp trên website.</p>
+      <form id="login-form">
+        <label for="admin-password">Mật khẩu quản lý</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button class="btn btn-dark" type="submit">Đăng nhập <span>→</span></button>
+        <p id="login-error" class="admin-error" role="alert"></p>
+      </form>
+    </section>
+    <section id="inbox-view" class="admin-inbox" hidden>
+      <aside class="conversation-list">
+        <div class="inbox-heading"><div><p class="eyebrow">HỘI THOẠI</p><h2>Khách hàng</h2></div><span id="unread-count" class="unread-count">0</span></div>
+        <div id="conversation-items" class="conversation-items"></div>
+      </aside>
+      <section class="conversation-panel">
+        <div id="empty-state" class="empty-state"><span>✦</span><h2>Chọn một cuộc trò chuyện</h2><p>Tin nhắn mới sẽ hiện tại đây.</p></div>
+        <div id="chat-view" hidden>
+          <header class="chat-head"><div><p class="eyebrow">ĐANG TƯ VẤN</p><h2 id="chat-customer">Khách hàng</h2><p id="chat-contact"></p></div><span id="chat-status" class="chat-status"></span></header>
+          <div id="admin-messages" class="admin-messages"></div>
+          <form id="reply-form" class="reply-form"><input id="reply-input" maxlength="1200" placeholder="Nhập câu trả lời cho khách..." required><button type="submit" aria-label="Gửi tin nhắn">Gửi <span>→</span></button></form>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
