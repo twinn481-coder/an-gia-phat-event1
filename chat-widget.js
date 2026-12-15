@@ -47,12 +47,12 @@
   box.innerHTML = `
     <header class="agp-chat-head"><div><strong>AN GIA PHÁT</strong><small>TƯ VẤN SỰ KIỆN · TRỰC TUYẾN</small></div><button class="agp-chat-close" aria-label="Đóng">×</button></header>
     <div class="agp-chat-messages" aria-live="polite"></div>
-    <form class="agp-chat-form"><input maxlength="1200" aria-label="Tin nhắn" placeholder="Miu cần tổ chức sự kiện gì?" required><button type="submit">Gửi</button></form>
+    <form class="agp-chat-form"><input maxlength="1200" aria-label="Tin nhắn" placeholder="Quý khách đang cần tư vấn sự kiện gì?" required><button type="submit">Gửi</button></form>
     <p class="agp-chat-note">Trợ lý AI có thể cần nhân viên xác nhận giá và lịch trống.</p>
     <div class="agp-chat-foot"><button class="agp-end-open" type="button">Gửi yêu cầu tư vấn & kết thúc chat</button></div>
     <form class="agp-chat-request" hidden>
-      <h3>Để AN GIA PHÁT liên hệ miu</h3><p>Chia sẻ thông tin liên hệ và đồng ý gửi nội dung chat để nhân viên tư vấn tiếp.</p>
-      <input name="name" maxlength="100" placeholder="Tên của miu (không bắt buộc)">
+      <h3>Để AN GIA PHÁT liên hệ Quý khách</h3><p>Vui lòng cung cấp thông tin liên hệ và đồng ý gửi nội dung trò chuyện để nhân viên tiếp tục tư vấn.</p>
+      <input name="name" maxlength="100" placeholder="Họ và tên (không bắt buộc)">
       <input name="phone" maxlength="40" placeholder="Số điện thoại (không bắt buộc)">
       <input name="email" type="email" maxlength="150" placeholder="Email (không bắt buộc)">
       <label class="agp-consent"><input name="consent" type="checkbox" required><span>Tôi đồng ý gửi toàn bộ cuộc trò chuyện và thông tin đã cung cấp cho AN GIA PHÁT để được tư vấn.</span></label>
@@ -79,7 +79,7 @@
     text.textContent = message.text || "";
     const stamp = document.createElement("small");
     stamp.className = "agp-chat-time";
-    stamp.textContent = message.role === "assistant" ? "Trợ lý AN GIA PHÁT" : message.role === "admin" ? "Nhân viên AN GIA PHÁT" : "Miu";
+    stamp.textContent = message.role === "assistant" ? "AN GIA PHÁT" : message.role === "admin" ? "Nhân viên AN GIA PHÁT" : "Quý khách";
     bubble.append(text, stamp);
     messagesBox.append(bubble);
     messagesBox.scrollTop = messagesBox.scrollHeight;
@@ -89,7 +89,7 @@
   function openChat() {
     box.hidden = false;
     launch.hidden = true;
-    if (!displayedCount) addMessage({ role: "assistant", text: "Xin chào miu! Miu đang chuẩn bị loại sự kiện nào ạ? Anh có thể hỏi thêm về ngày tổ chức, địa điểm và số lượng khách để gợi ý hạng mục phù hợp." });
+    if (!displayedCount) addMessage({ role: "assistant", text: "AN GIA PHÁT kính chào Quý khách. Quý khách đang chuẩn bị loại sự kiện nào? Chúng tôi có thể tư vấn phù hợp hơn khi biết ngày tổ chức, địa điểm và số lượng khách dự kiến." });
     messageInput.focus();
     if (conversationId) startPolling();
   }
@@ -108,7 +108,7 @@
     addMessage({ role: "user", text });
     const typing = document.createElement("div");
     typing.className = "agp-chat-bubble";
-    typing.textContent = "Đang xem nhu cầu của miu…";
+    typing.textContent = "AN GIA PHÁT đang xem yêu cầu của Quý khách…";
     messagesBox.append(typing);
     messagesBox.scrollTop = messagesBox.scrollHeight;
     try {
@@ -128,7 +128,7 @@
       startPolling();
     } catch (error) {
       typing.remove();
-      addMessage({ role: "assistant", text: `${error.message} Miu có thể liên hệ AN GIA PHÁT qua mục Liên hệ trên website.` });
+      addMessage({ role: "assistant", text: `${error.message} Quý khách có thể liên hệ AN GIA PHÁT qua mục Liên hệ trên website.` });
     } finally {
       busy = false;
       chatForm.querySelector("button").disabled = false;
@@ -177,7 +177,7 @@
     event.preventDefault();
     status.textContent = "";
     if (!conversationId) {
-      status.textContent = "Miu hãy gửi ít nhất một tin nhắn để bắt đầu cuộc trò chuyện trước nhé.";
+      status.textContent = "Quý khách vui lòng gửi ít nhất một tin nhắn để bắt đầu cuộc trò chuyện.";
       return;
     }
     const submit = requestForm.querySelector('button[type="submit"]');
@@ -197,7 +197,7 @@
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Chưa gửi được yêu cầu.");
-      addMessage({ role: "assistant", text: "Cảm ơn miu! AN GIA PHÁT đã nhận yêu cầu. Nhân viên sẽ liên hệ lại sớm nhất có thể." });
+      addMessage({ role: "assistant", text: "Xin cảm ơn Quý khách. AN GIA PHÁT đã nhận được yêu cầu và nhân viên sẽ liên hệ trong thời gian sớm nhất." });
       sessionStorage.removeItem("agp_chat_id");
       conversationId = "";
       requestForm.hidden = true;
